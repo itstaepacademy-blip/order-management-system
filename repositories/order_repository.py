@@ -1,7 +1,6 @@
 """SQLite-хранилище заказов."""
 import json
 import sqlite3
-from pathlib import Path
 from models.order import Order, OrderItem
 
 
