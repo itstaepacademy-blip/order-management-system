@@ -18,6 +18,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Code metrics
+        run: |
+          echo "## Code metrics" >> "$GITHUB_STEP_SUMMARY"
+          echo '### v1: legacy.py' >> "$GITHUB_STEP_SUMMARY"
+          ruff check legacy.py --statistics || true
+          radon cc legacy.py -s -a
+          echo '### v2: application modules' >> "$GITHUB_STEP_SUMMARY"
+          ruff check app.py main.py models services repositories tests e2e --statistics || true
+          radon cc models services repositories app.py -s -a
       - name: Ruff lint
         run: ruff check .
       - name: Ruff format
