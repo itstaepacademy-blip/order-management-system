@@ -1,4 +1,5 @@
 """Стратегии расчёта скидок."""
+
 from typing import Protocol
 
 

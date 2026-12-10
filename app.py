@@ -1,5 +1,7 @@
 """Веб-интерфейс учебной системы заказов."""
+
 from flask import Flask, flash, redirect, render_template, request, url_for
+
 from models.order import Order, OrderItem
 from repositories.order_repository import OrderRepository
 from services.order_service import OrderService

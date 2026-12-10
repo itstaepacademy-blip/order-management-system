@@ -1,4 +1,5 @@
 """Бизнес-логика заказов."""
+
 from models.order import Order
 from services.discount_strategy import get_discount
 
