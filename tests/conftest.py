@@ -1,4 +1,6 @@
+"""Общие фикстуры для тестов."""
 import pytest
+
 from app import create_app
 
 
