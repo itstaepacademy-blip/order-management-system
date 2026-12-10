@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header><p class="eyebrow">ORDER MANAGEMENT SYSTEM</p><h1>Управление заказами</h1>
+      <p class="muted">Учебный сервис интернет-магазина</p></header>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<section class="messages" aria-live="polite">
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+      </section>{% endif %}
+    {% endwith %}
+    <section class="panel">
+      <h2>Новый заказ</h2>
+      <form action="{{ url_for('create_order') }}" method="post" class="order-form">
+        <label>Покупатель<input name="customer" placeholder="Например, Алия" required></label>
+        <label>Товар<input name="item_name" placeholder="Название товара" required></label>
+        <label>Цена, ₸<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Количество<input name="quantity" type="number" min="1" value="1" required></label>
+        <label>Доставка<select name="shipping_type">
+          <option value="standard">Стандартная</option><option value="express">Экспресс</option>
+          <option value="pickup">Самовывоз</option><option value="international">Международная</option>
+        </select></label>
+        <label>Промокод<input name="discount_code" placeholder="SAVE10"></label>
+        <button type="submit">Создать заказ</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Заказы <span class="count">{{ orders|length }}</span></h2>
+      {% if orders %}
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>Покупатель</th><th>Товары</th><th>Статус</th><th>Создан</th><th>Изменить</th></tr></thead>
+      <tbody>{% for order in orders %}<tr>
+        <td>#{{ order.order_id }}</td><td>{{ order.customer }}</td>
+        <td>{% for item in order.items %}{{ item.name }} × {{ item.quantity }}{% endfor %}</td>
+        <td><span class="status">{{ order.status }}</span></td><td>{{ order.created_at[:10] }}</td>
+        <td><form class="status-form" action="{{ url_for('update_status', order_id=order.order_id) }}" method="post">
+          <select name="status" aria-label="Статус заказа">
+            {% for status in ['new','processing','shipped','completed','cancelled'] %}
+            <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select><button class="small" type="submit">Сохранить</button>
+        </form></td>
+      </tr>{% endfor %}</tbody></table></div>
+      {% else %}<p class="muted empty">Пока заказов нет. Создайте первый заказ выше.</p>{% endif %}
+    </section>
+    <footer>Python · Flask · SQLite · pytest · Playwright</footer>
+  </main>
+</body></html>
