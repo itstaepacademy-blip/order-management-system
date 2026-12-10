@@ -1,4 +1,5 @@
 """Модульные тесты бизнес-логики и SQLite-хранилища."""
+
 import pytest
 
 from models.order import Order, OrderItem
@@ -36,9 +37,7 @@ def test_free_standard_shipping_at_limit():
 
 
 def test_express_shipping_below_free_limit():
-    order = Order(
-        "Dana", [OrderItem("Товар", 10000, 1)], shipping_type="express"
-    )
+    order = Order("Dana", [OrderItem("Товар", 10000, 1)], shipping_type="express")
     assert OrderService().calculate_total(order)["shipping"] == 3000
 
 
