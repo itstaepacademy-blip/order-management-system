@@ -1,4 +1,5 @@
 """SQLite-хранилище заказов."""
+
 import json
 import sqlite3
 
@@ -72,11 +73,7 @@ class OrderRepository:
     def list_all(self) -> list[Order]:
         with self._connect() as connection:
             rows = connection.execute("SELECT id FROM orders ORDER BY id").fetchall()
-        return [
-            order
-            for row in rows
-            if (order := self.get(int(row["id"]))) is not None
-        ]
+        return [order for row in rows if (order := self.get(int(row["id"]))) is not None]
 
     def update(self, order: Order) -> None:
         if order.order_id is None:
