@@ -27,6 +27,8 @@ playwright install chromium
 pytest e2e --browser chromium
 ```
 
+В проекте 19 модульных и интеграционных pytest-тестов и 2 Playwright E2E-теста.
+
 ## Pre-commit hook
 
 После клонирования репозитория выполните:
@@ -35,42 +37,47 @@ pytest e2e --browser chromium
 python scripts/install_hooks.py
 ```
 
-Перед каждым коммитом hook запускает Ruff, проверку форматирования и pytest. Если любая проверка завершится ошибкой, коммит будет остановлен.
+Hook запускает Ruff, проверку форматирования и pytest перед коммитом. Если проверка завершается ошибкой, коммит блокируется.
 
 ## Архитектура v2
 
 - `models/order.py` — модели заказа и позиции на `dataclass`.
-- `services/order_service.py` — бизнес-правила и расчёт доставки.
-- `services/discount_strategy.py` — стратегии скидок и диспетчеризация по промокоду.
+- `services/order_service.py` — бизнес-правила, расчёт доставки и статусов.
+- `services/discount_strategy.py` — стратегии скидок и выбор по промокоду.
 - `repositories/order_repository.py` — SQLite-хранилище.
 - `app.py` — Flask-маршруты и связь слоёв.
 - `main.py` — точка запуска.
 
 ## Переход v1 → v2
 
-`legacy.py` — сохранённая исходная монолитная версия. В ней намеренно оставлены учебные проблемы: смешение логики и ввода/вывода, ветвления, магические значения, повторные вычисления, изменяемые аргументы по умолчанию, голый `except`, ручное управление файлами, отсутствие типизации.
+`legacy.py` — сохранённая исходная монолитная версия. В ней намеренно оставлены учебные проблемы: смешение логики и ввода/вывода, ветвления, магические значения, повторные вычисления, изменяемые аргументы по умолчанию, голый `except`, ручное управление файлами и отсутствие типизации.
 
 ## Метрики «Было / Стало»
 
+Метрики получены в GitHub Actions на Python 3.13, Ruff 0.17.6 и Radon 6.0.1. Для Ruff v1 отдельно проверяется `legacy.py`, для v2 — код приложения, тесты и E2E.
+
 | Метрика | v1 | v2 |
 |---|---:|---:|
-| Основной файл с бизнес-логикой | `legacy.py`, монолит | Разделён на модели, сервисы и репозиторий |
-| Модули приложения | 1 | 6 |
-| Ruff warnings | Измерить на исходной версии командой `ruff check legacy.py` | Цель: 0 |
-| Ruff format | Не соответствует единому формату | Цель: без изменений |
-| Максимальная цикломатическая сложность | Измерить `radon cc legacy.py -s -a` | Измерить `radon cc models services repositories app.py -s -a` |
-| Автоматические тесты | 0 | 8+ pytest и 2 Playwright |
+| Файлы модулей приложения (без `__init__.py`) | 1 | 8 |
+| Замечания Ruff | 13 | 0 |
+| Максимальная цикломатическая сложность Radon | 28 (D) | 4 (A) |
+| Средняя цикломатическая сложность Radon | 13.0 (C) | 2.19 (A) |
+| Автоматические тесты | 0 | 19 pytest + 2 Playwright |
 
-Числа по Ruff и Radon следует заполнить фактическим выводом команд на вашей машине: версии инструментов могут влиять на результат. Не подставляйте вымышленные значения.
+Ruff v1 обнаружил 13 замечаний: в том числе изменяемые аргументы по умолчанию, голый `except`, неиспользуемые импорты и сложную структуру функции. Для v2 `ruff check .` выдал `All checks passed!`.
 
 ## GitHub Issues и Pull Requests
 
-Для экзамена создайте в GitHub минимум три Issues и выполняйте каждую в отдельной ветке и PR:
+Созданы три задачи и отдельные PR:
 
-1. `Refactor legacy order service` — декомпозиция монолита.
-2. `Add automated tests` — модульные и E2E-тесты.
-3. `Configure quality gate` — Ruff, GitHub Actions и pre-commit.
+| Issue | Ветка | Pull Request |
+|---|---|---|
+| [#4 Рефакторинг сервиса](https://github.com/itstaepacademy-blip/order-management-system/issues/4) | `refactor/order-architecture` | [#7](https://github.com/itstaepacademy-blip/order-management-system/pull/7) |
+| [#5 Автоматические тесты](https://github.com/itstaepacademy-blip/order-management-system/issues/5) | `test/order-coverage` | [#8](https://github.com/itstaepacademy-blip/order-management-system/pull/8) |
+| [#6 Quality Gate](https://github.com/itstaepacademy-blip/order-management-system/issues/6) | `ci/quality-gate` | [#9](https://github.com/itstaepacademy-blip/order-management-system/pull/9) |
 
-Рекомендуемые имена веток: `refactor/order-architecture`, `test/order-coverage`, `ci/quality-gate`.
+## CI
 
-**Важно:** локальные файлы и коммиты не создают GitHub Issues или Pull Requests автоматически. Их нужно создать на странице репозитория GitHub, чтобы преподаватель увидел реальную историю PR.
+Workflow `.github/workflows/quality.yml` запускает Ruff, проверку форматирования, pytest и Playwright в GitHub Actions. Также в логе публикуются метрики Ruff и Radon для сравнения v1 и v2.
+
+Перед сдачей откройте вкладку **Actions** и убедитесь, что последняя проверка завершилась успешно.
