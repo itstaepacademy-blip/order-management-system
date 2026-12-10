@@ -1,4 +1,5 @@
 """Playwright end-to-end tests for the order web app."""
+
 import re
 
 from playwright.sync_api import Page, expect
