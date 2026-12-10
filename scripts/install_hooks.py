@@ -1,4 +1,5 @@
 """Установка локального pre-commit hook."""
+
 import os
 from pathlib import Path
 
