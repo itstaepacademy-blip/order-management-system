@@ -1,6 +1,8 @@
 """SQLite-хранилище заказов."""
+
 import json
 import sqlite3
+
 from models.order import Order, OrderItem
 
 
@@ -39,8 +41,11 @@ class OrderRepository:
                 (customer, items, shipping_type, discount_code, status, created_at)
                 VALUES (?, ?, ?, ?, ?, ?)""",
                 (
-                    order.customer, json.dumps(payload, ensure_ascii=False),
-                    order.shipping_type, order.discount_code, order.status,
+                    order.customer,
+                    json.dumps(payload, ensure_ascii=False),
+                    order.shipping_type,
+                    order.discount_code,
+                    order.status,
                     order.created_at,
                 ),
             )
@@ -56,15 +61,21 @@ class OrderRepository:
             return None
         items = [OrderItem(**item) for item in json.loads(row["items"])]
         return Order(
-            customer=row["customer"], items=items,
-            shipping_type=row["shipping_type"], discount_code=row["discount_code"],
-            status=row["status"], order_id=row["id"], created_at=row["created_at"],
+            customer=row["customer"],
+            items=items,
+            shipping_type=row["shipping_type"],
+            discount_code=row["discount_code"],
+            status=row["status"],
+            order_id=row["id"],
+            created_at=row["created_at"],
         )
 
     def list_all(self) -> list[Order]:
         with self._connect() as connection:
             rows = connection.execute("SELECT id FROM orders ORDER BY id").fetchall()
-        return [order for row in rows if (order := self.get(int(row["id"]))) is not None]
+        return [
+            order for row in rows if (order := self.get(int(row["id"]))) is not None
+        ]
 
     def update(self, order: Order) -> None:
         if order.order_id is None:

@@ -1,4 +1,7 @@
+"""Модульные тесты бизнес-логики и SQLite-хранилища."""
+
 import pytest
+
 from models.order import Order, OrderItem
 from repositories.order_repository import OrderRepository
 from services.order_service import OrderService
@@ -20,7 +23,12 @@ def test_order_item_subtotal():
 
 def test_create_order_and_calculate_total():
     result = OrderService().calculate_total(sample_order())
-    assert result == {"subtotal": 10000, "discounted_total": 10000, "shipping": 1500, "total": 11500}
+    assert result == {
+        "subtotal": 10000,
+        "discounted_total": 10000,
+        "shipping": 1500,
+        "total": 11500,
+    }
 
 
 def test_free_standard_shipping_at_limit():
