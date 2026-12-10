@@ -1,14 +1,10 @@
 """Fixtures for browser end-to-end tests."""
-import sys
 import threading
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from werkzeug.serving import make_server
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
 
 from app import create_app
 
