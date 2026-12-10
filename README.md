@@ -68,12 +68,12 @@ Ruff v1 обнаружил 13 замечаний: в том числе изме�
 
 ## GitHub Issues и Pull Requests
 
-Созданы три задачи и отдельные PR:
+Созданы три задачи и отдельные PR. Все три PR объединены в `main`:
 
 | Issue | Ветка | Pull Request |
 |---|---|---|
 | [#4 Рефакторинг сервиса](https://github.com/itstaepacademy-blip/order-management-system/issues/4) | `refactor/order-architecture` | [#7](https://github.com/itstaepacademy-blip/order-management-system/pull/7) |
-| [#5 Автоматические тесты](https://github.com/itstaepacademy-blip/order-management-system/issues/5) | `test/order-coverage` | [#8](https://github.com/itstaepacademy-blip/order-management-system/pull/8) |
+| [#5 Автоматические тесты](https://github.com/itstaepacademy-blip/order-management-system/issues/5) | `test/order-coverage-final` | [#10](https://github.com/itstaepacademy-blip/order-management-system/pull/10) |
 | [#6 Quality Gate](https://github.com/itstaepacademy-blip/order-management-system/issues/6) | `ci/quality-gate` | [#9](https://github.com/itstaepacademy-blip/order-management-system/pull/9) |
 
 ## CI
