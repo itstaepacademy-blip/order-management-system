@@ -1,4 +1,5 @@
 """Модели предметной области."""
+
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
@@ -30,9 +31,7 @@ class Order:
     discount_code: str | None = None
     status: str = "new"
     order_id: int | None = None
-    created_at: str = field(
-        default_factory=lambda: datetime.now(UTC).isoformat()
-    )
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def __post_init__(self) -> None:
         if not self.customer.strip():
