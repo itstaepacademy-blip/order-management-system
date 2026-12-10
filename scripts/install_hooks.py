@@ -1,6 +1,6 @@
 """Установка локального pre-commit hook."""
-from pathlib import Path
 import os
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOKS = ROOT / ".git" / "hooks"
