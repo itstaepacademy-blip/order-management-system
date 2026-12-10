@@ -1,3 +1,4 @@
+"""Fixtures for browser end-to-end tests."""
 import threading
 from collections.abc import Iterator
 from pathlib import Path
