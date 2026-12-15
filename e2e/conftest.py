@@ -10,6 +10,12 @@ from werkzeug.serving import make_server
 from app import create_app
 
 
+@pytest.fixture(scope="session")
+def base_url() -> str | None:
+    """Use absolute URLs supplied by the live_server fixture."""
+    return None
+
+
 @pytest.fixture
 def live_server(tmp_path: Path) -> Iterator[str]:
     app = create_app(str(tmp_path / "e2e.db"))

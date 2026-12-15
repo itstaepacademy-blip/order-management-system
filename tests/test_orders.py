@@ -1,5 +1,7 @@
 """Модульные тесты бизнес-логики и SQLite-хранилища."""
 
+import math
+
 import pytest
 
 from models.order import Order, OrderItem
@@ -61,6 +63,12 @@ def test_invalid_item_price_is_rejected():
         OrderItem("Товар", -1, 1)
 
 
+@pytest.mark.parametrize("price", [math.nan, math.inf, -math.inf])
+def test_non_finite_item_price_is_rejected(price):
+    with pytest.raises(ValueError, match="конечным"):
+        OrderItem("Товар", price, 1)
+
+
 def test_zero_quantity_is_rejected():
     with pytest.raises(ValueError, match="Количество"):
         OrderItem("Товар", 100, 0)
@@ -98,6 +106,17 @@ def test_repository_saves_and_reads_order(tmp_path):
     assert loaded is not None
     assert loaded.customer == "Dana"
     assert loaded.items[0].name == "Книга"
+
+
+def test_repository_lists_all_orders_with_details(tmp_path):
+    repository = OrderRepository(str(tmp_path / "orders.db"))
+    repository.add(sample_order())
+    repository.add(sample_order(customer="Алия"))
+
+    orders = repository.list_all()
+
+    assert len(orders) == 2
+    assert [order.customer for order in orders] == ["Dana", "Алия"]
 
 
 def test_repository_updates_status(tmp_path):

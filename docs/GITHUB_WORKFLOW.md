@@ -11,7 +11,7 @@ git push -u origin main
 
 ## Ветки и PR
 
-Создайте Issue №1, затем:
+Создайте Issue для задачи рефакторинга, затем:
 
 ```powershell
 git switch -c refactor/order-architecture
@@ -22,6 +22,8 @@ git push -u origin refactor/order-architecture
 
 На GitHub откройте Pull Request в `main`, привяжите Issue и выполните Merge.
 
-Повторите аналогично для `test/order-coverage` и `ci/quality-gate`, каждый раз создавая отдельный Issue и PR.
+Повторите аналогично для веток `test/order-coverage-final` и `ci/quality-gate`, каждый раз создавая отдельный Issue и PR.
+
+В этом учебном репозитории соответствующие задачи — Issues #4, #5 и #6, а объединённые Pull Requests — #7, #10 и #9.
 
 Если проект уже содержит итоговую v2, не выдавайте один общий коммит за историю рефакторинга. Для достоверной экзаменационной истории создайте PR с реальными изменениями из отдельных веток, а исходную v1 оставьте в первом коммите `main`.

@@ -30,6 +30,19 @@ class OrderRepository:
                 )"""
             )
 
+    @staticmethod
+    def _row_to_order(row: sqlite3.Row) -> Order:
+        items = [OrderItem(**item) for item in json.loads(row["items"])]
+        return Order(
+            customer=row["customer"],
+            items=items,
+            shipping_type=row["shipping_type"],
+            discount_code=row["discount_code"],
+            status=row["status"],
+            order_id=row["id"],
+            created_at=row["created_at"],
+        )
+
     def add(self, order: Order) -> Order:
         payload = [
             {"name": item.name, "price": item.price, "quantity": item.quantity}
@@ -59,23 +72,12 @@ class OrderRepository:
             ).fetchone()
         if row is None:
             return None
-        items = [OrderItem(**item) for item in json.loads(row["items"])]
-        return Order(
-            customer=row["customer"],
-            items=items,
-            shipping_type=row["shipping_type"],
-            discount_code=row["discount_code"],
-            status=row["status"],
-            order_id=row["id"],
-            created_at=row["created_at"],
-        )
+        return self._row_to_order(row)
 
     def list_all(self) -> list[Order]:
         with self._connect() as connection:
-            rows = connection.execute("SELECT id FROM orders ORDER BY id").fetchall()
-        return [
-            order for row in rows if (order := self.get(int(row["id"]))) is not None
-        ]
+            rows = connection.execute("SELECT * FROM orders ORDER BY id").fetchall()
+        return [self._row_to_order(row) for row in rows]
 
     def update(self, order: Order) -> None:
         if order.order_id is None:

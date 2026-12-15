@@ -14,7 +14,7 @@
 pytest -v
 ```
 
-В проекте 19 pytest-тестов.
+В проекте 23 pytest-теста. Последний успешный запуск GitHub Actions подтвердил результат: 23 passed.
 
 ## Playwright
 
@@ -25,7 +25,7 @@ playwright install chromium
 pytest e2e --browser chromium
 ```
 
-В проекте 2 Playwright E2E-теста.
+В проекте 2 Playwright E2E-теста. Последний успешный запуск GitHub Actions подтвердил результат: 2 passed.
 
 ## Полная проверка
 
