@@ -76,9 +76,7 @@ class OrderRepository:
 
     def list_all(self) -> list[Order]:
         with self._connect() as connection:
-            rows = connection.execute(
-                "SELECT * FROM orders ORDER BY id"
-            ).fetchall()
+            rows = connection.execute("SELECT * FROM orders ORDER BY id").fetchall()
         return [self._row_to_order(row) for row in rows]
 
     def update(self, order: Order) -> None:
