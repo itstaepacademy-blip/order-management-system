@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -13,8 +14,8 @@ class OrderItem:
     def __post_init__(self) -> None:
         if not self.name.strip():
             raise ValueError("Название товара не может быть пустым")
-        if self.price < 0:
-            raise ValueError("Цена не может быть отрицательной")
+        if not isfinite(self.price) or self.price < 0:
+            raise ValueError("Цена должна быть конечным неотрицательным числом")
         if self.quantity <= 0:
             raise ValueError("Количество должно быть больше нуля")
 
