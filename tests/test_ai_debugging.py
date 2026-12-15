@@ -33,7 +33,6 @@ def test_minimum_quantity_is_accepted():
     assert item.subtotal == 250
 
 
-
 def test_blank_item_name_is_rejected():
     with pytest.raises(ValueError, match="Название товара"):
         OrderItem("   ", 100, 1)
