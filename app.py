@@ -1,5 +1,7 @@
 """Веб-интерфейс учебной системы заказов."""
 
+import os
+
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from models.order import Order, OrderItem
@@ -9,7 +11,7 @@ from services.order_service import OrderService
 
 def create_app(database_path: str = "orders.db") -> Flask:
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = "development-key-change-me"
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
     repository = OrderRepository(database_path)
     service = OrderService()
 
@@ -53,8 +55,9 @@ def create_app(database_path: str = "orders.db") -> Flask:
                 flash(str(error))
         return redirect(url_for("index"))
 
+
     return app
 
 
 if __name__ == "__main__":
-    create_app().run(debug=True)
+    create_app().run(debug=os.environ.get("FLASK_DEBUG") == "1")
