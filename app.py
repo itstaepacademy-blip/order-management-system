@@ -55,7 +55,6 @@ def create_app(database_path: str = "orders.db") -> Flask:
                 flash(str(error))
         return redirect(url_for("index"))
 
-
     return app
 
 
